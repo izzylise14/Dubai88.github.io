@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Pro Slot Demo</title>
+
+<style>
+body{
+background:#0e0e0e;
+font-family:Arial;
+text-align:center;
+color:white;
+}
+
+h1{
+color:gold;
+}
+
+.machine{
+width:500px;
+margin:auto;
+padding:20px;
+border:4px solid gold;
+border-radius:15px;
+box-shadow:0 0 25px gold;
+background:#1b1b1b;
+}
+
+.reels{
+display:flex;
+justify-content:center;
+margin:20px;
+}
+
+.reel{
+width:70px;
+height:70px;
+background:#111;
+border:3px solid gold;
+border-radius:8px;
+margin:5px;
+font-size:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.spin{
+animation:spin 0.07s linear infinite;
+}
+
+@keyframes spin{
+0%{transform:translateY(0)}
+100%{transform:translateY(-12px)}
+}
+
+.controls{
+margin-top:15px;
+}
+
+button{
+padding:10px 20px;
+font-size:16px;
+background:gold;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+}
+
+button:hover{
+background:orange;
+}
+
+.info{
+margin-top:10px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎰 Slot Demo</h1>
+
+<div class="machine">
+
+<div class="reels">
+<div class="reel" id="r1">🍒</div>
+<div class="reel" id="r2">🍋</div>
+<div class="reel" id="r3">⭐</div>
+<div class="reel" id="r4">🍉</div>
+<div class="reel" id="r5">7️⃣</div>
+</div>
+
+<div class="controls">
+<button onclick="spin()">SPIN</button>
+<button onclick="betUp()">BET +</button>
+<button onclick="betDown()">BET -</button>
+</div>
+
+<div class="info">
+Credits: <span id="credit">200</span> |
+Bet: <span id="bet">10</span>
+</div>
+
+<p id="result"></p>
+
+</div>
+
+<script>
+
+let icons=["🍒","🍋","⭐","🍉","7️⃣"];
+let credit=200;
+let bet=10;
+
+function rand(){
+return icons[Math.floor(Math.random()*icons.length)];
+}
+
+function spin(){
+
+if(credit<bet){
+document.getElementById("result").innerHTML="Not enough credits";
+return;
+}
+
+credit-=bet;
+updateUI();
+
+let reels=["r1","r2","r3","r4","r5"];
+
+reels.forEach(id=>{
+document.getElementById(id).classList.add("spin");
+});
+
+setTimeout(()=>{
+
+reels.forEach(id=>{
+let reel=document.getElementById(id);
+reel.classList.remove("spin");
+reel.innerHTML=rand();
+});
+
+checkWin();
+
+},1500);
+
+}
+
+function checkWin(){
+
+let values=[
+r1.innerHTML,
+r2.innerHTML,
+r3.innerHTML,
+r4.innerHTML,
+r5.innerHTML
+];
+
+let first=values[0];
+
+if(values.every(v=>v===first)){
+
+let win=bet*10;
+credit+=win;
+
+document.getElementById("result").innerHTML="🎉 JACKPOT +" + win;
+
+}else{
+
+document.getElementById("result").innerHTML="Try again";
+
+}
+
+updateUI();
+
+}
+
+function betUp(){
+
+bet+=10;
+updateUI();
+
+}
+
+function betDown(){
+
+if(bet>10){
+bet-=10;
+updateUI();
+}
+
+}
+
+function updateUI(){
+
+document.getElementById("credit").innerHTML=credit;
+document.getElementById("bet").innerHTML=bet;
+
+}
+
+</script>
+
+</body>
+</html>
